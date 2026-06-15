@@ -45,6 +45,17 @@ else:
     best_name = "Random Forest"
     best_score = rf_f1
 
+xgb = joblib.load("models/xgboost.pkl")
+xgb_f1 = f1_score(y_test, xgb.predict(X_test))
+scores = {
+    "Logistic Regression": (lr, lr_f1),
+    "Random Forest": (rf, rf_f1),
+    "XGBoost": (xgb, xgb_f1)
+}
+best_name = max(scores, key=lambda k: scores[k][1])
+best_model = scores[best_name][0]
+best_score = scores[best_name][1]
+
 joblib.dump(best_model, "models/best_model.pkl")
 
 print(f"Best Model: {best_name}")

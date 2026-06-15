@@ -38,10 +38,11 @@ X_train, X_test, y_train, y_test = train_test_split(
 # Load models
 lr = joblib.load("models/logistic_regression.pkl")
 rf = joblib.load("models/random_forest.pkl")
-
+xgb = joblib.load("models/xgboost.pkl")
 models = {
     "Logistic Regression": lr,
-    "Random Forest": rf
+    "Random Forest": rf,
+    "XGBoost": xgb
 }
 
 for name, model in models.items():

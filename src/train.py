@@ -6,6 +6,7 @@ from sklearn.model_selection import train_test_split
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+from xgboost import XGBClassifier
 
 # Load data
 df = pd.read_csv("data/processed/preprocessed_spam.csv")
@@ -39,6 +40,20 @@ lr.fit(X_train, y_train)
 # Random Forest
 rf = RandomForestClassifier(n_estimators=100, random_state=42)
 rf.fit(X_train, y_train)
+
+# XGBoost
+xgb = XGBClassifier(
+    n_estimators=100,
+    max_depth=6,
+    learning_rate=0.1,
+    random_state=42
+)
+
+xgb.fit(X_train, y_train)
+
+joblib.dump(xgb, "models/xgboost.pkl")
+
+print("XGBoost trained successfully!")
 
 # Save models
 joblib.dump(lr, "models/logistic_regression.pkl")

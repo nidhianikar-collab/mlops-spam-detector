@@ -1,0 +1,27 @@
+Logistic Regression
+Accuracy: 0.9574
+Precision: 0.9677
+Recall: 0.6870
+F1 Score: 0.8036
+
+Random Forest
+Accuracy: 0.9778
+Precision: 1.0000
+Recall: 0.8244
+F1 Score: 0.9038
+
+------------------------------------------------
+
+Random Forest
+------------------------------
+Accuracy : 0.9777562862669246
+Precision: 1.0
+Recall   : 0.8244274809160306
+F1 Score : 0.9037656903765691
+
+XGBoost
+------------------------------
+Accuracy : 0.9680851063829787
+Precision: 0.9224137931034483
+Recall   : 0.816793893129771
+F1 Score : 0.8663967611336032
